@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from pathlib import Path
-import re
+import reا
 
 import numpy as np
 import pandas as pd
