@@ -1,0 +1,30 @@
+# Python environments and generated files
+.venv/
+.venv*/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Downloaded source data and archives
+data/raw/
+*.xlsx
+*.xls
+*.zip
+*.parquet
+
+# Editor and operating-system files
+.DS_Store
+Thumbs.db
+.vscode/
