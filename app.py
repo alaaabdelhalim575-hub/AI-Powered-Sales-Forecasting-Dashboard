@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date, timedelta
 from pathlib import Path
-import reا
+import re
 
 import numpy as np
 import pandas as pd
@@ -152,11 +152,11 @@ def render_insights(frame: pd.DataFrame) -> None:
         ).sum()
     )
     if np.isclose(prior_week, 0.0):
-        trend_text = "The prior seven-day revenue baseline is zero, so a percentage trend is unavailable."
+        trend_text = "The prior seven-day net revenue baseline is zero, so a percentage trend is unavailable."
     else:
         trend_change = (last_week - prior_week) / abs(prior_week) * 100
         trend_text = (
-            f"Revenue over the latest seven days is {trend_change:+.1f}% versus the "
+            f"Net revenue over the latest seven days is {trend_change:+.1f}% versus the "
             "previous seven days in the selected slice."
         )
 
@@ -526,7 +526,7 @@ st.dataframe(
 )
 st.download_button(
     "Download filtered transactions",
-    data=lambda: filtered_df[display_columns].to_csv(index=False).encode("utf-8-sig"),
+    data=lambda: drilldown[display_columns].to_csv(index=False).encode("utf-8-sig"),
     file_name="retail_signal_filtered_transactions.csv",
     mime="text/csv",
     on_click="ignore",
